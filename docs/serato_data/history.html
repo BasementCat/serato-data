@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>serato_data.history API documentation</title>
+<meta name="description" content="Parser for Serato history and session files.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>serato_data.history</code></h1>
+</header>
+<section id="section-intro">
+<p>Parser for Serato history and session files.</p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="serato_data.history.HistoryFile"><code class="flex name class">
+<span>class <span class="ident">HistoryFile</span></span>
+<span>(</span><span>filename: str)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class HistoryFile(Parser):
+    &#34;&#34;&#34;\
+    Represents the overall Serato history.  Entries in this file correspond to
+    individual sessions.
+    &#34;&#34;&#34;
+
+    DATACLASS = Session
+    FIELDS = {
+        b&#39;\x00\x00\x00\x01&#39;: (&#39;session_id&#39;, Parser.parse_field_int, None),
+        b&#39;\x00\x00\x00)&#39;: (&#39;date&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x009&#39;: (&#39;software&#39;, Parser.parse_field_str, lambda s: f&#39;Serato {s}&#39; if s else None),
+        b&#39;\x00\x00\x00:&#39;: (&#39;software_build&#39;, Parser.parse_field_int, None),
+        b&#39;\x00\x00\x00?&#39;: (&#39;hardware&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00*&#39;: (&#39;collapsed&#39;, Parser.parse_field_bool, None),
+        b&#39;\x00\x00\x00+&#39;: (&#39;start&#39;, Parser.parse_field_arrow, None),
+        b&#39;\x00\x00\x00,&#39;: (&#39;end&#39;, Parser.parse_field_arrow, None),
+        b&#39;\x00\x00\x00-&#39;: False,
+        b&#39;\x00\x00\x00.&#39;: False,
+        b&#39;\x00\x00\x00/&#39;: False,
+        b&#39;\x00\x00\x000&#39;: False,
+        b&#39;\x00\x00\x001&#39;: False,
+        b&#39;\x00\x00\x002&#39;: False,
+        b&#39;\x00\x00\x003&#39;: False,
+        b&#39;\x00\x00\x004&#39;: False,
+        b&#39;\x00\x00\x005&#39;: False,
+        b&#39;\x00\x00\x006&#39;: False,
+        b&#39;\x00\x00\x007&#39;: False,
+        b&#39;\x00\x00\x008&#39;: False,
+        b&#39;\x00\x00\x00;&#39;: False,
+        b&#39;\x00\x00\x00&lt;&#39;: False,
+        b&#39;\x00\x00\x00=&#39;: False,
+        b&#39;\x00\x00\x00&gt;&#39;: False,
+        b&#39;\x00\x00\x00@&#39;: False,
+        b&#39;\x00\x00\x00A&#39;: False,
+        b&#39;\x00\x00\x00B&#39;: False,
+        b&#39;\x00\x00\x00C&#39;: False,
+        b&#39;\x00\x00\x00D&#39;: False,
+        b&#39;\x00\x00\x00E&#39;: False,
+        b&#39;\x00\x00\x00F&#39;: False,
+        b&#39;\x00\x00\x00G&#39;: False,
+        b&#39;\x00\x00\x00H&#39;: False,
+    }
+    SKIP_CTYPES = [b&#39;ocol&#39;]
+    MAIN_CTYPE = b&#39;oses&#39;
+
+    def make_dataclass_args(self, *args, **kwargs):
+        sess_filename = os.path.join(os.path.dirname(self.filename), &#39;Sessions&#39;, f&#34;{kwargs[&#39;session_id&#39;]}.session&#34;)
+        return ([sess_filename] + list(args)), kwargs
+
+    def loaded(self):
+        self.data = list(sorted(self.data, key=lambda s: s.start))</code></pre>
+</details>
+<div class="desc"><p>Represents the overall Serato history.
+Entries in this file correspond to
+individual sessions.</p>
+<p>Create a new parser for the given filename</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="serato_data.parser.Parser" href="parser.html#serato_data.parser.Parser">Parser</a></li>
+</ul>
+<h3>Inherited members</h3>
+<ul class="hlist">
+<li><code><b><a title="serato_data.parser.Parser" href="parser.html#serato_data.parser.Parser">Parser</a></b></code>:
+<ul class="hlist">
+<li><code><a title="serato_data.parser.Parser.CHUNK_HDR" href="parser.html#serato_data.parser.Parser.CHUNK_HDR">CHUNK_HDR</a></code></li>
+<li><code><a title="serato_data.parser.Parser.DATACLASS" href="parser.html#serato_data.parser.Parser.DATACLASS">DATACLASS</a></code></li>
+<li><code><a title="serato_data.parser.Parser.FIELDS" href="parser.html#serato_data.parser.Parser.FIELDS">FIELDS</a></code></li>
+<li><code><a title="serato_data.parser.Parser.HAS_VERSION" href="parser.html#serato_data.parser.Parser.HAS_VERSION">HAS_VERSION</a></code></li>
+<li><code><a title="serato_data.parser.Parser.MAIN_CTYPE" href="parser.html#serato_data.parser.Parser.MAIN_CTYPE">MAIN_CTYPE</a></code></li>
+<li><code><a title="serato_data.parser.Parser.SKIP_CTYPES" href="parser.html#serato_data.parser.Parser.SKIP_CTYPES">SKIP_CTYPES</a></code></li>
+<li><code><a title="serato_data.parser.Parser.load" href="parser.html#serato_data.parser.Parser.load">load</a></code></li>
+<li><code><a title="serato_data.parser.Parser.loaded" href="parser.html#serato_data.parser.Parser.loaded">loaded</a></code></li>
+<li><code><a title="serato_data.parser.Parser.make_dataclass_args" href="parser.html#serato_data.parser.Parser.make_dataclass_args">make_dataclass_args</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_arrow" href="parser.html#serato_data.parser.Parser.parse_field_arrow">parse_field_arrow</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_bool" href="parser.html#serato_data.parser.Parser.parse_field_bool">parse_field_bool</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_byte" href="parser.html#serato_data.parser.Parser.parse_field_byte">parse_field_byte</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_int" href="parser.html#serato_data.parser.Parser.parse_field_int">parse_field_int</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_str" href="parser.html#serato_data.parser.Parser.parse_field_str">parse_field_str</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_version" href="parser.html#serato_data.parser.Parser.parse_version">parse_version</a></code></li>
+<li><code><a title="serato_data.parser.Parser.version" href="parser.html#serato_data.parser.Parser.version">version</a></code></li>
+<li><code><a title="serato_data.parser.Parser.version_str" href="parser.html#serato_data.parser.Parser.version_str">version_str</a></code></li>
+</ul>
+</li>
+</ul>
+</dd>
+<dt id="serato_data.history.Session"><code class="flex name class">
+<span>class <span class="ident">Session</span></span>
+<span>(</span><span>filename: dataclasses.InitVar[str],<br>session_id: int,<br>date: str,<br>software: str | None = None,<br>software_build: int | None = None,<br>hardware: str | None = None,<br>collapsed: bool = True,<br>start: arrow.arrow.Arrow | None = None,<br>end: arrow.arrow.Arrow | None = None)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclass
+class Session:
+    &#34;&#34;&#34;\
+    Represents a single Serato session (period during which Serato was open) and
+    provides access to the songs played within that session.
+
+    Session entries (songs) are the data parsed out of the session file, iterate
+    through the instance to retrieve them.
+    &#34;&#34;&#34;
+
+    filename: InitVar[str]
+
+    session_id: int
+    &#34;&#34;&#34;ID of this session&#34;&#34;&#34;
+    date: str
+    &#34;&#34;&#34;Date on which this session was started&#34;&#34;&#34;
+    software: t.Optional[str] = None
+    &#34;&#34;&#34;Software used for this session&#34;&#34;&#34;
+    software_build: t.Optional[int] = None
+    &#34;&#34;&#34;Build number of software used for this session&#34;&#34;&#34;
+    hardware: t.Optional[str] = None
+    &#34;&#34;&#34;Primary hardware used for this session&#34;&#34;&#34;
+    collapsed: bool = True
+    &#34;&#34;&#34;\
+    Use case is not clear; typically the most recent session will be False and
+    all other sessions are True
+    &#34;&#34;&#34;
+    start: t.Optional[arrow.arrow.Arrow] = None
+    &#34;&#34;&#34;Time at which this session started&#34;&#34;&#34;
+    end: t.Optional[arrow.arrow.Arrow] = None
+    &#34;&#34;&#34;Time at which this session ended&#34;&#34;&#34;
+
+    def __post_init__(self, filename):
+        self._session_filename = filename
+
+    @property
+    def _session_file(self):
+        if not hasattr(self, &#39;_session_file_obj&#39;):
+            self._session_file_obj = SessionFile(self._session_filename)
+        return self._session_file_obj
+    
+
+    def __iter__(self):
+        return iter(self._session_file)</code></pre>
+</details>
+<div class="desc"><p>Represents a single Serato session (period during which Serato was open) and
+provides access to the songs played within that session.</p>
+<p>Session entries (songs) are the data parsed out of the session file, iterate
+through the instance to retrieve them.</p></div>
+<h3>Instance variables</h3>
+<dl>
+<dt id="serato_data.history.Session.collapsed"><code class="name">var <span class="ident">collapsed</span> : bool</code></dt>
+<dd>
+<div class="desc"><p>Use case is not clear; typically the most recent session will be False and
+all other sessions are True</p></div>
+</dd>
+<dt id="serato_data.history.Session.date"><code class="name">var <span class="ident">date</span> : str</code></dt>
+<dd>
+<div class="desc"><p>Date on which this session was started</p></div>
+</dd>
+<dt id="serato_data.history.Session.end"><code class="name">var <span class="ident">end</span> : arrow.arrow.Arrow | None</code></dt>
+<dd>
+<div class="desc"><p>Time at which this session ended</p></div>
+</dd>
+<dt id="serato_data.history.Session.filename"><code class="name">var <span class="ident">filename</span> : dataclasses.InitVar[str]</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="serato_data.history.Session.hardware"><code class="name">var <span class="ident">hardware</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Primary hardware used for this session</p></div>
+</dd>
+<dt id="serato_data.history.Session.session_id"><code class="name">var <span class="ident">session_id</span> : int</code></dt>
+<dd>
+<div class="desc"><p>ID of this session</p></div>
+</dd>
+<dt id="serato_data.history.Session.software"><code class="name">var <span class="ident">software</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Software used for this session</p></div>
+</dd>
+<dt id="serato_data.history.Session.software_build"><code class="name">var <span class="ident">software_build</span> : int | None</code></dt>
+<dd>
+<div class="desc"><p>Build number of software used for this session</p></div>
+</dd>
+<dt id="serato_data.history.Session.start"><code class="name">var <span class="ident">start</span> : arrow.arrow.Arrow | None</code></dt>
+<dd>
+<div class="desc"><p>Time at which this session started</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="serato_data.history.SessionEntry"><code class="flex name class">
+<span>class <span class="ident">SessionEntry</span></span>
+<span>(</span><span>entry_id: int,<br>full_path: str | None = None,<br>location: str | None = None,<br>filename: str | None = None,<br>title: str | None = None,<br>artist: str | None = None,<br>album: str | None = None,<br>genre: str | None = None,<br>length: int | None = None,<br>size: int | None = None,<br>bitrate: int | None = None,<br>frequency: int | None = None,<br>bpm: int | None = None,<br>comments: str | None = None,<br>lang: str | None = None,<br>grouping: str | None = None,<br>remixer: str | None = None,<br>label: str | None = None,<br>composer: str | None = None,<br>year: str | None = None,<br>start: arrow.arrow.Arrow | None = None,<br>end: arrow.arrow.Arrow | None = None,<br>deck: int | None = None,<br>preview: bool = False,<br>playtime: int | None = None,<br>session_id: int | None = None,<br>played: bool = False,<br>raw_key: str | None = None,<br>key: camelot_key.Key | None = None,<br>added: arrow.arrow.Arrow | None = None,<br>updated_at: arrow.arrow.Arrow | None = None,<br>hardware: str | None = None,<br>comment_name: str | None = None,<br>rejected: bool = False,<br>beatport_id: int | None = None,<br>beatport_url: str | None = None)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclass
+class SessionEntry:
+    &#34;&#34;&#34;Represents an entry within a Serato session&#34;&#34;&#34;
+
+    entry_id: int
+    &#34;&#34;&#34;ID of this entry&#34;&#34;&#34;
+    full_path: t.Optional[str] = None
+    &#34;&#34;&#34;Path to the filename that was loaded.  May be in other formats if the file was loaded from somewhere other than disk (like a streaming service)&#34;&#34;&#34;
+    location: t.Optional[str] = None
+    filename: t.Optional[str] = None
+    title: t.Optional[str] = None
+    &#34;&#34;&#34;Song title&#34;&#34;&#34;
+    artist: t.Optional[str] = None
+    &#34;&#34;&#34;Song artist&#34;&#34;&#34;
+    album: t.Optional[str] = None
+    &#34;&#34;&#34;Song album&#34;&#34;&#34;
+    genre: t.Optional[str] = None
+    &#34;&#34;&#34;Song genre&#34;&#34;&#34;
+    length: t.Optional[int] = None
+    &#34;&#34;&#34;\
+    Length of the song, in seconds
+    .. warning:: Unsure on units
+    &#34;&#34;&#34;
+    size: t.Optional[int] = None
+    &#34;&#34;&#34;Size of the loaded file&#34;&#34;&#34;
+    bitrate: t.Optional[int] = None
+    &#34;&#34;&#34;Audio file bitrate&#34;&#34;&#34;
+    frequency: t.Optional[int] = None
+    &#34;&#34;&#34;Audio file sample frequency&#34;&#34;&#34;
+    bpm: t.Optional[int] = None
+    &#34;&#34;&#34;Song BPM&#34;&#34;&#34;
+    comments: t.Optional[str] = None
+    lang: t.Optional[str] = None
+    grouping: t.Optional[str] = None
+    remixer: t.Optional[str] = None
+    &#34;&#34;&#34;Song remixer&#34;&#34;&#34;
+    label: t.Optional[str] = None
+    &#34;&#34;&#34;Song label&#34;&#34;&#34;
+    composer: t.Optional[str] = None
+    &#34;&#34;&#34;Song composer&#34;&#34;&#34;
+    year: t.Optional[str] = None
+    &#34;&#34;&#34;Release year of the song&#34;&#34;&#34;
+    start: t.Optional[arrow.arrow.Arrow] = None
+    &#34;&#34;&#34;Time at which the song was loaded into the deck&#34;&#34;&#34;
+    end: t.Optional[arrow.arrow.Arrow] = None
+    &#34;&#34;&#34;Time at which the song was unloaded from the deck&#34;&#34;&#34;
+    deck: t.Optional[int] = None
+    &#34;&#34;&#34;Deck into which the song was loaded&#34;&#34;&#34;
+    preview: bool = False
+    &#34;&#34;&#34;\
+    True if the song was loaded into the deck and previewed via cueing, but not actually played audibly
+    .. warning:: Unsure on this
+    &#34;&#34;&#34;
+    playtime: t.Optional[int] = None
+    &#34;&#34;&#34;\
+    Duration of the time period the song was played, in seconds
+    .. warning:: Unsure on units
+    .. warning:: May be entire duration song was loaded (end - start)
+    &#34;&#34;&#34;
+    session_id: t.Optional[int] = None
+    &#34;&#34;&#34;ID of the session to which this entry belongs&#34;&#34;&#34;
+    played: bool = False
+    &#34;&#34;&#34;\
+    Whether the song was played audibly or not
+    .. warning:: Could use verification
+    &#34;&#34;&#34;
+    raw_key: t.Optional[str] = None
+    &#34;&#34;&#34;Key of the song, as present in the data file&#34;&#34;&#34;
+    key: t.Optional[Key] = None
+    &#34;&#34;&#34;Parsed key of the song, if one was present and can be parsed&#34;&#34;&#34;
+    added: t.Optional[arrow.arrow.Arrow] = None
+    updated_at: t.Optional[arrow.arrow.Arrow] = None
+    hardware: t.Optional[str] = None
+    &#34;&#34;&#34;Hardware on which the deck was loaded&#34;&#34;&#34;
+    comment_name: t.Optional[str] = None
+    rejected: bool = False
+    &#34;&#34;&#34;\
+    True if the song was loaded but not played audibly
+    .. warning:: Unsure on this, may be set to True if the song was played even if it was not audible
+    &#34;&#34;&#34;
+    # Generated later; included here for defaults
+    beatport_id: t.Optional[int] = None
+    &#34;&#34;&#34;ID of the track on Beatport, if loaded via streaming&#34;&#34;&#34;
+    beatport_url: t.Optional[str] = None
+    &#34;&#34;&#34;URL to the track on Beatport, if loaded via streaming&#34;&#34;&#34;
+
+    def __post_init__(self, *args, **kwargs):
+        match = re.match(r&#39;^_(\d+)\.beatport&#39;, self.full_path or &#39;&#39;)
+        if match:
+            self.beatport_id = int(match.group(1))
+            self.beatport_url = f&#39;https://www.beatport.com/track/unknown/{self.beatport_id}&#39;
+
+        if self.raw_key:
+            try:
+                self.key = parse(self.raw_key)
+            except:
+                # TODO: maybe log key parsing failure
+                pass
+
+    @property
+    def url(self) -&gt; t.Optional[str]:
+        &#34;&#34;&#34;\
+        URL to the song if loaded from a streaming service.
+        &#34;&#34;&#34;
+        return self.beatport_url or None</code></pre>
+</details>
+<div class="desc"><p>Represents an entry within a Serato session</p></div>
+<h3>Instance variables</h3>
+<dl>
+<dt id="serato_data.history.SessionEntry.added"><code class="name">var <span class="ident">added</span> : arrow.arrow.Arrow | None</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.album"><code class="name">var <span class="ident">album</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Song album</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.artist"><code class="name">var <span class="ident">artist</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Song artist</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.beatport_id"><code class="name">var <span class="ident">beatport_id</span> : int | None</code></dt>
+<dd>
+<div class="desc"><p>ID of the track on Beatport, if loaded via streaming</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.beatport_url"><code class="name">var <span class="ident">beatport_url</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>URL to the track on Beatport, if loaded via streaming</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.bitrate"><code class="name">var <span class="ident">bitrate</span> : int | None</code></dt>
+<dd>
+<div class="desc"><p>Audio file bitrate</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.bpm"><code class="name">var <span class="ident">bpm</span> : int | None</code></dt>
+<dd>
+<div class="desc"><p>Song BPM</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.comment_name"><code class="name">var <span class="ident">comment_name</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.comments"><code class="name">var <span class="ident">comments</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.composer"><code class="name">var <span class="ident">composer</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Song composer</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.deck"><code class="name">var <span class="ident">deck</span> : int | None</code></dt>
+<dd>
+<div class="desc"><p>Deck into which the song was loaded</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.end"><code class="name">var <span class="ident">end</span> : arrow.arrow.Arrow | None</code></dt>
+<dd>
+<div class="desc"><p>Time at which the song was unloaded from the deck</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.entry_id"><code class="name">var <span class="ident">entry_id</span> : int</code></dt>
+<dd>
+<div class="desc"><p>ID of this entry</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.filename"><code class="name">var <span class="ident">filename</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.frequency"><code class="name">var <span class="ident">frequency</span> : int | None</code></dt>
+<dd>
+<div class="desc"><p>Audio file sample frequency</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.full_path"><code class="name">var <span class="ident">full_path</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Path to the filename that was loaded.
+May be in other formats if the file was loaded from somewhere other than disk (like a streaming service)</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.genre"><code class="name">var <span class="ident">genre</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Song genre</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.grouping"><code class="name">var <span class="ident">grouping</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.hardware"><code class="name">var <span class="ident">hardware</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Hardware on which the deck was loaded</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.key"><code class="name">var <span class="ident">key</span> : camelot_key.Key | None</code></dt>
+<dd>
+<div class="desc"><p>Parsed key of the song, if one was present and can be parsed</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.label"><code class="name">var <span class="ident">label</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Song label</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.lang"><code class="name">var <span class="ident">lang</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.length"><code class="name">var <span class="ident">length</span> : int | None</code></dt>
+<dd>
+<div class="desc"><p>Length of the song, in seconds</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning:&ensp;Unsure on units</p>
+</div></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.location"><code class="name">var <span class="ident">location</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.played"><code class="name">var <span class="ident">played</span> : bool</code></dt>
+<dd>
+<div class="desc"><p>Whether the song was played audibly or not</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning:&ensp;Could use verification</p>
+</div></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.playtime"><code class="name">var <span class="ident">playtime</span> : int | None</code></dt>
+<dd>
+<div class="desc"><p>Duration of the time period the song was played, in seconds</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning:&ensp;Unsure on units</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning:&ensp;May be entire duration song was loaded (end - start)</p>
+</div></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.preview"><code class="name">var <span class="ident">preview</span> : bool</code></dt>
+<dd>
+<div class="desc"><p>True if the song was loaded into the deck and previewed via cueing, but not actually played audibly</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning:&ensp;Unsure on this</p>
+</div></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.raw_key"><code class="name">var <span class="ident">raw_key</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Key of the song, as present in the data file</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.rejected"><code class="name">var <span class="ident">rejected</span> : bool</code></dt>
+<dd>
+<div class="desc"><p>True if the song was loaded but not played audibly</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning:&ensp;Unsure on this, may be set to True if the song was played even if it was not audible</p>
+</div></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.remixer"><code class="name">var <span class="ident">remixer</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Song remixer</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.session_id"><code class="name">var <span class="ident">session_id</span> : int | None</code></dt>
+<dd>
+<div class="desc"><p>ID of the session to which this entry belongs</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.size"><code class="name">var <span class="ident">size</span> : int | None</code></dt>
+<dd>
+<div class="desc"><p>Size of the loaded file</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.start"><code class="name">var <span class="ident">start</span> : arrow.arrow.Arrow | None</code></dt>
+<dd>
+<div class="desc"><p>Time at which the song was loaded into the deck</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.title"><code class="name">var <span class="ident">title</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Song title</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.updated_at"><code class="name">var <span class="ident">updated_at</span> : arrow.arrow.Arrow | None</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.url"><code class="name">prop <span class="ident">url</span> : str | None</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def url(self) -&gt; t.Optional[str]:
+    &#34;&#34;&#34;\
+    URL to the song if loaded from a streaming service.
+    &#34;&#34;&#34;
+    return self.beatport_url or None</code></pre>
+</details>
+<div class="desc"><p>URL to the song if loaded from a streaming service.</p></div>
+</dd>
+<dt id="serato_data.history.SessionEntry.year"><code class="name">var <span class="ident">year</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>Release year of the song</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="serato_data.history.SessionFile"><code class="flex name class">
+<span>class <span class="ident">SessionFile</span></span>
+<span>(</span><span>filename: str)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class SessionFile(Parser):
+    &#34;&#34;&#34;\
+    Parses session entries out of a session data file.
+    &#34;&#34;&#34;
+
+    DATACLASS = SessionEntry
+    FIELDS = {
+        b&#39;\x00\x00\x00\x01&#39;: (&#39;entry_id&#39;, Parser.parse_field_int, None),
+        b&#39;\x00\x00\x00\x02&#39;: (&#39;full_path&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x03&#39;: (&#39;location&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x04&#39;: (&#39;filename&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x06&#39;: (&#39;title&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x07&#39;: (&#39;artist&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x08&#39;: (&#39;album&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x09&#39;: (&#39;genre&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x0a&#39;: (&#39;length&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x0b&#39;: (&#39;size&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x0d&#39;: (&#39;bitrate&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x0e&#39;: (&#39;frequency&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x0f&#39;: (&#39;bpm&#39;, Parser.parse_field_int, None),
+        b&#39;\x00\x00\x00\x11&#39;: (&#39;comments&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x12&#39;: (&#39;lang&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x13&#39;: (&#39;grouping&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x14&#39;: (&#39;remixer&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x15&#39;: (&#39;label&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x16&#39;: (&#39;composer&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x17&#39;: (&#39;year&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x1c&#39;: (&#39;start&#39;, Parser.parse_field_arrow, None),
+        b&#39;\x00\x00\x00\x1d&#39;: (&#39;end&#39;, Parser.parse_field_arrow, None),
+        b&#39;\x00\x00\x00\x1f&#39;: (&#39;deck&#39;, Parser.parse_field_int, None),
+        b&#39;\x00\x00\x00\x27&#39;: (&#39;preview&#39;, Parser.parse_field_bool, None),
+        b&#39;\x00\x00\x00\x2d&#39;: (&#39;playtime&#39;, Parser.parse_field_int, None),
+        b&#39;\x00\x00\x00\x2f&#39;: (&#39;session_id&#39;, Parser.parse_field_int, None),
+        b&#39;\x00\x00\x00\x32&#39;: (&#39;played&#39;, Parser.parse_field_bool, None),
+        b&#39;\x00\x00\x00\x33&#39;: (&#39;key&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x34&#39;: (&#39;added&#39;, Parser.parse_field_bool, None),
+        b&#39;\x00\x00\x00\x35&#39;: (&#39;updated_at&#39;, Parser.parse_field_arrow, None),
+        b&#39;\x00\x00\x00\x3f&#39;: (&#39;hardware&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x40&#39;: (&#39;comment_name&#39;, Parser.parse_field_str, None),
+        b&#39;\x00\x00\x00\x46&#39;: (&#39;rejected&#39;, Parser.parse_field_bool, None),
+        b&#39;\x00\x00\x000&#39;: False,
+        b&#39;\x00\x00\x00D&#39;: False,
+        b&#39;\x00\x00\x00E&#39;: False,
+        b&#39;\x00\x00\x00H&#39;: False,
+        b&#39;\x00\x00\x00N&#39;: False,
+    }
+    MAIN_CTYPE = b&#39;oent&#39;
+
+    def make_dataclass_args(self, *args, **kwargs):
+        # Convert key to raw_key; then key is parsed back out if possible
+        kwargs[&#39;raw_key&#39;] = kwargs.pop(&#39;key&#39;, None)
+        return args, kwargs
+
+    def loaded(self):
+        self.data = list(sorted({e.entry_id: e for e in self.data}.values(), key=lambda e: e.start))</code></pre>
+</details>
+<div class="desc"><p>Parses session entries out of a session data file.</p>
+<p>Create a new parser for the given filename</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="serato_data.parser.Parser" href="parser.html#serato_data.parser.Parser">Parser</a></li>
+</ul>
+<h3>Inherited members</h3>
+<ul class="hlist">
+<li><code><b><a title="serato_data.parser.Parser" href="parser.html#serato_data.parser.Parser">Parser</a></b></code>:
+<ul class="hlist">
+<li><code><a title="serato_data.parser.Parser.CHUNK_HDR" href="parser.html#serato_data.parser.Parser.CHUNK_HDR">CHUNK_HDR</a></code></li>
+<li><code><a title="serato_data.parser.Parser.DATACLASS" href="parser.html#serato_data.parser.Parser.DATACLASS">DATACLASS</a></code></li>
+<li><code><a title="serato_data.parser.Parser.FIELDS" href="parser.html#serato_data.parser.Parser.FIELDS">FIELDS</a></code></li>
+<li><code><a title="serato_data.parser.Parser.HAS_VERSION" href="parser.html#serato_data.parser.Parser.HAS_VERSION">HAS_VERSION</a></code></li>
+<li><code><a title="serato_data.parser.Parser.MAIN_CTYPE" href="parser.html#serato_data.parser.Parser.MAIN_CTYPE">MAIN_CTYPE</a></code></li>
+<li><code><a title="serato_data.parser.Parser.SKIP_CTYPES" href="parser.html#serato_data.parser.Parser.SKIP_CTYPES">SKIP_CTYPES</a></code></li>
+<li><code><a title="serato_data.parser.Parser.load" href="parser.html#serato_data.parser.Parser.load">load</a></code></li>
+<li><code><a title="serato_data.parser.Parser.loaded" href="parser.html#serato_data.parser.Parser.loaded">loaded</a></code></li>
+<li><code><a title="serato_data.parser.Parser.make_dataclass_args" href="parser.html#serato_data.parser.Parser.make_dataclass_args">make_dataclass_args</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_arrow" href="parser.html#serato_data.parser.Parser.parse_field_arrow">parse_field_arrow</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_bool" href="parser.html#serato_data.parser.Parser.parse_field_bool">parse_field_bool</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_byte" href="parser.html#serato_data.parser.Parser.parse_field_byte">parse_field_byte</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_int" href="parser.html#serato_data.parser.Parser.parse_field_int">parse_field_int</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_str" href="parser.html#serato_data.parser.Parser.parse_field_str">parse_field_str</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_version" href="parser.html#serato_data.parser.Parser.parse_version">parse_version</a></code></li>
+<li><code><a title="serato_data.parser.Parser.version" href="parser.html#serato_data.parser.Parser.version">version</a></code></li>
+<li><code><a title="serato_data.parser.Parser.version_str" href="parser.html#serato_data.parser.Parser.version_str">version_str</a></code></li>
+</ul>
+</li>
+</ul>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="serato_data" href="index.html">serato_data</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="serato_data.history.HistoryFile" href="#serato_data.history.HistoryFile">HistoryFile</a></code></h4>
+</li>
+<li>
+<h4><code><a title="serato_data.history.Session" href="#serato_data.history.Session">Session</a></code></h4>
+<ul class="two-column">
+<li><code><a title="serato_data.history.Session.collapsed" href="#serato_data.history.Session.collapsed">collapsed</a></code></li>
+<li><code><a title="serato_data.history.Session.date" href="#serato_data.history.Session.date">date</a></code></li>
+<li><code><a title="serato_data.history.Session.end" href="#serato_data.history.Session.end">end</a></code></li>
+<li><code><a title="serato_data.history.Session.filename" href="#serato_data.history.Session.filename">filename</a></code></li>
+<li><code><a title="serato_data.history.Session.hardware" href="#serato_data.history.Session.hardware">hardware</a></code></li>
+<li><code><a title="serato_data.history.Session.session_id" href="#serato_data.history.Session.session_id">session_id</a></code></li>
+<li><code><a title="serato_data.history.Session.software" href="#serato_data.history.Session.software">software</a></code></li>
+<li><code><a title="serato_data.history.Session.software_build" href="#serato_data.history.Session.software_build">software_build</a></code></li>
+<li><code><a title="serato_data.history.Session.start" href="#serato_data.history.Session.start">start</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="serato_data.history.SessionEntry" href="#serato_data.history.SessionEntry">SessionEntry</a></code></h4>
+<ul class="two-column">
+<li><code><a title="serato_data.history.SessionEntry.added" href="#serato_data.history.SessionEntry.added">added</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.album" href="#serato_data.history.SessionEntry.album">album</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.artist" href="#serato_data.history.SessionEntry.artist">artist</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.beatport_id" href="#serato_data.history.SessionEntry.beatport_id">beatport_id</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.beatport_url" href="#serato_data.history.SessionEntry.beatport_url">beatport_url</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.bitrate" href="#serato_data.history.SessionEntry.bitrate">bitrate</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.bpm" href="#serato_data.history.SessionEntry.bpm">bpm</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.comment_name" href="#serato_data.history.SessionEntry.comment_name">comment_name</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.comments" href="#serato_data.history.SessionEntry.comments">comments</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.composer" href="#serato_data.history.SessionEntry.composer">composer</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.deck" href="#serato_data.history.SessionEntry.deck">deck</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.end" href="#serato_data.history.SessionEntry.end">end</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.entry_id" href="#serato_data.history.SessionEntry.entry_id">entry_id</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.filename" href="#serato_data.history.SessionEntry.filename">filename</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.frequency" href="#serato_data.history.SessionEntry.frequency">frequency</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.full_path" href="#serato_data.history.SessionEntry.full_path">full_path</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.genre" href="#serato_data.history.SessionEntry.genre">genre</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.grouping" href="#serato_data.history.SessionEntry.grouping">grouping</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.hardware" href="#serato_data.history.SessionEntry.hardware">hardware</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.key" href="#serato_data.history.SessionEntry.key">key</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.label" href="#serato_data.history.SessionEntry.label">label</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.lang" href="#serato_data.history.SessionEntry.lang">lang</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.length" href="#serato_data.history.SessionEntry.length">length</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.location" href="#serato_data.history.SessionEntry.location">location</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.played" href="#serato_data.history.SessionEntry.played">played</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.playtime" href="#serato_data.history.SessionEntry.playtime">playtime</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.preview" href="#serato_data.history.SessionEntry.preview">preview</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.raw_key" href="#serato_data.history.SessionEntry.raw_key">raw_key</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.rejected" href="#serato_data.history.SessionEntry.rejected">rejected</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.remixer" href="#serato_data.history.SessionEntry.remixer">remixer</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.session_id" href="#serato_data.history.SessionEntry.session_id">session_id</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.size" href="#serato_data.history.SessionEntry.size">size</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.start" href="#serato_data.history.SessionEntry.start">start</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.title" href="#serato_data.history.SessionEntry.title">title</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.updated_at" href="#serato_data.history.SessionEntry.updated_at">updated_at</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.url" href="#serato_data.history.SessionEntry.url">url</a></code></li>
+<li><code><a title="serato_data.history.SessionEntry.year" href="#serato_data.history.SessionEntry.year">year</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="serato_data.history.SessionFile" href="#serato_data.history.SessionFile">SessionFile</a></code></h4>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

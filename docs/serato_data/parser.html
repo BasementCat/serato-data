@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>serato_data.parser API documentation</title>
+<meta name="description" content="Generic parser for Serato data files.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>serato_data.parser</code></h1>
+</header>
+<section id="section-intro">
+<p>Generic parser for Serato data files.</p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="serato_data.parser.Parser"><code class="flex name class">
+<span>class <span class="ident">Parser</span></span>
+<span>(</span><span>filename: str)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Parser:
+    &#34;&#34;&#34;\
+    Parse a Serato file.
+
+    Subclasses must define their fields to parse and how to retrieve the
+    filename.
+    &#34;&#34;&#34;
+
+    DATACLASS: t.Type = dict
+    &#34;&#34;&#34;Dataclass for entries in the file accepting keyword arguments&#34;&#34;&#34;
+
+    FIELDS: t.Dict[bytes, t.Union[t.Literal[False], t.Tuple[str, t.Callable[[bytes], t.Any], t.Optional[t.Callable[[t.Any], t.Any]]]]] = {}
+    &#34;&#34;&#34;\
+    Mapping of prefix to field parser.  If the field parser is False, the field
+    is ignored.  Fields that are not present in the mapping raise an error.
+
+    The field parser is a tuple of (key, parser, formatter):
+
+      * key: Key to use for this field as passed into the dataclass
+      * parser: Callback taking the raw bytes read from the file for this field and producing an appropriate value
+      * formatter: Callback taking the parsed value and performing any additional processing on it
+    &#34;&#34;&#34;
+
+    SKIP_CTYPES: t.Collection[bytes] = []
+    &#34;&#34;&#34;List of chunk types to skip when parsing&#34;&#34;&#34;
+
+    MAIN_CTYPE: bytes = b&#39;&#39;
+    &#34;&#34;&#34;Chunk type containing the main data for this parser subclass&#34;&#34;&#34;
+
+    HAS_VERSION: bool = True
+    &#34;&#34;&#34;If true, a version chunk is expected and parsed&#34;&#34;&#34;
+
+    CHUNK_HDR: struct.Struct = struct.Struct(&#39;&gt;4sI&#39;)
+    &#34;&#34;&#34;Header format for chunk&#34;&#34;&#34;
+
+    def __init__(self, filename: str):
+        &#34;&#34;&#34;\
+        Create a new parser for the given filename
+        &#34;&#34;&#34;
+
+        self.filename: str = filename
+        self._version: t.Optional[str] = None
+        self._version_str: t.Optional[str] = None
+        self.data = None
+
+    def _read_chunks(self, data: bytes) -&gt; t.Generator[t.Tuple[str, bytes]]:
+        &#34;&#34;&#34;\
+        Read chunks from a block of data containing chunks.
+        &#34;&#34;&#34;
+
+        while True:
+            if not data:
+                break
+            if len(data) &lt; self.CHUNK_HDR.size:
+                raise ParserReadError(&#34;Failed to read chunk header: need {}b, have {}b&#34;.format(self.CHUNK_HDR.size, len(data)))
+            ctype, clen = self.CHUNK_HDR.unpack(data[:self.CHUNK_HDR.size])
+            data = data[self.CHUNK_HDR.size:]
+            if len(data) &lt; clen:
+                raise ParserReadError(&#34;Failed to read chunk data: need {}b, have {}b&#34;.format(clen, len(data)))
+            raw = data[:clen]
+            data = data[clen:]
+            yield ctype, raw
+
+    def _read_chunks_nested_one(self, expected_ctype: bytes, raw: bytes) -&gt; bytes:
+        &#34;&#34;&#34;\
+        Read one chunk from a block of data containing exactly one chunk of an
+        expected type.
+        &#34;&#34;&#34;
+
+        count = 0
+        out = None
+        for ctype, raw in self._read_chunks(raw):
+            if count &gt; 0:
+                raise ParserReadError(&#34;Expected 1 chunk of type {}, found more than 1 chunk&#34;.format(ctype))
+            if ctype != expected_ctype:
+                raise ParserReadError(&#34;Expected 1 chunk of type {}, found type {}&#34;.format(expected_ctype, ctype))
+            count += 1
+            out = raw
+        return out
+
+
+    def _read_file(self) -&gt; t.Generator[t.Tuple[str, bytes]]:
+        &#34;&#34;&#34;\
+        Read chunks from the file this parser was constructed with
+        &#34;&#34;&#34;
+
+        with open(self.filename, &#39;rb&#39;) as fp:
+            return self._read_chunks(fp.read())
+
+
+    def _parse_fields(self, raw: bytes) -&gt; t.Dict[str, t.Any]:
+        &#34;&#34;&#34;\
+        Parse fields from a chunk of data
+        &#34;&#34;&#34;
+
+        out = {}
+        for ctype, craw in self._read_chunks(raw):
+            fdata = self.FIELDS.get(ctype)
+            if fdata is False:
+                continue
+            elif fdata is None:
+                logger.error(&#34;Failed to parse field %s: %s&#34;, repr(ctype), repr(craw))
+                continue
+            else:
+                fname, parser, recast = fdata
+                try:
+                    out[fname] = parser(craw)
+                    if recast:
+                        out[fname] = recast(out[fname])
+                except Exception as e:
+                    logger.error(&#34;Failed to parse field %s: %s :: %s&#34;, fname, repr(craw), str(e))
+                    out.pop(fname, None)
+        for ctype, fdata in self.FIELDS.items():
+            if fdata:
+                fname, parser, recast = fdata
+                out.setdefault(fname, None)
+        return out
+
+    def make_dataclass_args(self, *args, **kwargs) -&gt; t.Tuple[t.Collection, t.Dict]:
+        &#34;&#34;&#34;\
+        Generate the args and kwargs for the dataclass.  By default, args will
+        be empty and kwargs will be the fields parsed from a chunk.  Subclasses
+        may override this in order to pass different args.
+        &#34;&#34;&#34;
+
+        return args, kwargs
+
+    def loaded(self):
+        &#34;&#34;&#34;\
+        Actions to perform after load.  This can be overridden to implement
+        functionality like sorting the parsed data.
+        &#34;&#34;&#34;
+
+        pass
+
+    def load(self):
+        &#34;&#34;&#34;\
+        Parse the file passed in the constructor.  Generally should not be
+        overridden, as it may be called many times.  In general, for tasks that
+        should be done once when the data is loaded, override `loaded()`
+        instead.
+
+        Files are not loaded on construction, but when a property or method is
+        accessed that requires data from the file.  While load may be called
+        many times, it will not reload the file once it has been loaded.
+        &#34;&#34;&#34;
+
+        if self.data is None:
+            self.data = []
+            logger.debug(&#34;Parsing file %s&#34;, self.filename)
+            for ctype, raw in self._read_file():
+                if ctype in self.SKIP_CTYPES:
+                    logger.debug(&#34;In %s, found chunk type %s, ignoring&#34;, self.filename, repr(ctype))
+                    continue
+                elif self.HAS_VERSION and ctype == b&#39;vrsn&#39;:
+                    logger.debug(&#34;In %s, found version chunk, parsing&#34;, self.filename)
+                    ver, verstr = self.parse_version(raw)
+                    logger.debug(&#34;Reading %s file %s: %s v%s&#34;, self.__class__.__name__, self.filename, verstr, ver)
+                    self._version = ver
+                    self._version_str = verstr
+                elif ctype == self.MAIN_CTYPE:
+                    logger.debug(&#34;In %s, found %s chunk, parsing one adat chunk&#34;, self.filename, repr(ctype))
+                    data = self._read_chunks_nested_one(b&#39;adat&#39;, raw)
+                    parsed_fields = self._parse_fields(data)
+                    a, ka = self.make_dataclass_args(**parsed_fields)
+                    self.data.append(self.DATACLASS(*a, **ka))
+                else:
+                    logger.error(&#34;In %s, failed to parse chunk %s (main is %s): %s&#34;, self.filename, repr(ctype), repr(self.MAIN_CTYPE), repr(raw))
+            self.loaded()
+
+    @property
+    def version(self) -&gt; t.Optional[str]:
+        &#34;&#34;&#34;Return the version parsed from the file, if any&#34;&#34;&#34;
+
+        self.load()
+        return self._version
+
+    @property
+    def version_str(self) -&gt; t.Optional[str]:
+        &#34;&#34;&#34;Return the version string parsed from the file, if any&#34;&#34;&#34;
+
+        self.load()
+        return self._version_str
+
+    def __iter__(self):
+        &#34;&#34;&#34;Iterate over data parsed from the file.&#34;&#34;&#34;
+
+        self.load()
+        return iter(self.data)
+
+    # Parser functions
+
+    @classmethod
+    def parse_version(cls, raw: bytes) -&gt; t.Tuple[str, str]:
+        &#34;&#34;&#34;\
+        Parse a version from the file.  This is automatically used if
+        `HAS_VERSION` is True, and a version chunk is encountered.
+        &#34;&#34;&#34;
+
+        d = cls.parse_field_str(raw)
+        return d.split(&#39;/&#39;)
+
+    @classmethod
+    def parse_field_str(cls, raw: bytes) -&gt; str:
+        &#34;&#34;&#34;\
+        Parse a string field from the file.  Null bytes are removed and decoding
+        to unicode is attempted; if the field cannot be decoded, raises
+        UnicodeDecodeError.
+        &#34;&#34;&#34;
+
+        out = raw.replace(b&#39;\x00&#39;, b&#39;&#39;)
+        codecs = [&#39;utf8&#39;, &#39;ascii&#39;, &#39;latin1&#39;]
+        while codecs:
+            try:
+                return out.decode(codecs.pop(0))
+            except UnicodeDecodeError:
+                if not codecs:
+                    raise
+
+    @classmethod
+    def parse_field_int(cls, raw: bytes) -&gt; int:
+        &#34;&#34;&#34;Parse an integer field from the file.&#34;&#34;&#34;
+
+        return struct.unpack(&#39;&gt;I&#39;, raw)[0]
+
+    @classmethod
+    def parse_field_byte(cls, raw: bytes) -&gt; int:
+        &#34;&#34;&#34;\
+        Parse a byte field from the file.  Bytes are treated as short integers.
+        &#34;&#34;&#34;
+
+        return struct.unpack(&#39;&gt;B&#39;, raw)[0]
+
+    @classmethod
+    def parse_field_bool(cls, raw: bytes) -&gt; bool:
+        &#34;&#34;&#34;\
+        Parse a boolean field from the file.  Boolean fields are internally
+        stored as bytes.
+        &#34;&#34;&#34;
+
+        return bool(cls.parse_field_byte(raw))
+
+    @classmethod
+    def parse_field_arrow(cls, raw: bytes):
+        &#34;&#34;&#34;\
+        Parse a date/time field from the file.  These fields are stored as
+        integer unix timestamps, these timestamps are parsed into Arrow objects
+        for easier usage.
+        &#34;&#34;&#34;
+
+        ts = cls.parse_field_int(raw)
+        return arrow.get(ts)</code></pre>
+</details>
+<div class="desc"><p>Parse a Serato file.</p>
+<p>Subclasses must define their fields to parse and how to retrieve the
+filename.</p>
+<p>Create a new parser for the given filename</p></div>
+<h3>Subclasses</h3>
+<ul class="hlist">
+<li><a title="serato_data.history.HistoryFile" href="history.html#serato_data.history.HistoryFile">HistoryFile</a></li>
+<li><a title="serato_data.history.SessionFile" href="history.html#serato_data.history.SessionFile">SessionFile</a></li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="serato_data.parser.Parser.CHUNK_HDR"><code class="name">var <span class="ident">CHUNK_HDR</span> : _struct.Struct</code></dt>
+<dd>
+<div class="desc"><p>Header format for chunk</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.DATACLASS"><code class="name">var <span class="ident">DATACLASS</span> : Type</code></dt>
+<dd>
+<div class="desc"><p>Dataclass for entries in the file accepting keyword arguments</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.FIELDS"><code class="name">var <span class="ident">FIELDS</span> : Dict[bytes, Literal[False] | Tuple[str, Callable[[bytes], Any], Callable[[Any], Any] | None]]</code></dt>
+<dd>
+<div class="desc"><p>Mapping of prefix to field parser.
+If the field parser is False, the field
+is ignored.
+Fields that are not present in the mapping raise an error.</p>
+<p>The field parser is a tuple of (key, parser, formatter):</p>
+<ul>
+<li>key: Key to use for this field as passed into the dataclass</li>
+<li>parser: Callback taking the raw bytes read from the file for this field and producing an appropriate value</li>
+<li>formatter: Callback taking the parsed value and performing any additional processing on it</li>
+</ul></div>
+</dd>
+<dt id="serato_data.parser.Parser.HAS_VERSION"><code class="name">var <span class="ident">HAS_VERSION</span> : bool</code></dt>
+<dd>
+<div class="desc"><p>If true, a version chunk is expected and parsed</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.MAIN_CTYPE"><code class="name">var <span class="ident">MAIN_CTYPE</span> : bytes</code></dt>
+<dd>
+<div class="desc"><p>Chunk type containing the main data for this parser subclass</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.SKIP_CTYPES"><code class="name">var <span class="ident">SKIP_CTYPES</span> : Collection[bytes]</code></dt>
+<dd>
+<div class="desc"><p>List of chunk types to skip when parsing</p></div>
+</dd>
+</dl>
+<h3>Static methods</h3>
+<dl>
+<dt id="serato_data.parser.Parser.parse_field_arrow"><code class="name flex">
+<span>def <span class="ident">parse_field_arrow</span></span>(<span>raw: bytes)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Parse a date/time field from the file.
+These fields are stored as
+integer unix timestamps, these timestamps are parsed into Arrow objects
+for easier usage.</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.parse_field_bool"><code class="name flex">
+<span>def <span class="ident">parse_field_bool</span></span>(<span>raw: bytes) ‑> bool</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Parse a boolean field from the file.
+Boolean fields are internally
+stored as bytes.</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.parse_field_byte"><code class="name flex">
+<span>def <span class="ident">parse_field_byte</span></span>(<span>raw: bytes) ‑> int</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Parse a byte field from the file.
+Bytes are treated as short integers.</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.parse_field_int"><code class="name flex">
+<span>def <span class="ident">parse_field_int</span></span>(<span>raw: bytes) ‑> int</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Parse an integer field from the file.</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.parse_field_str"><code class="name flex">
+<span>def <span class="ident">parse_field_str</span></span>(<span>raw: bytes) ‑> str</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Parse a string field from the file.
+Null bytes are removed and decoding
+to unicode is attempted; if the field cannot be decoded, raises
+UnicodeDecodeError.</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.parse_version"><code class="name flex">
+<span>def <span class="ident">parse_version</span></span>(<span>raw: bytes) ‑> Tuple[str, str]</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Parse a version from the file.
+This is automatically used if
+<code>HAS_VERSION</code> is True, and a version chunk is encountered.</p></div>
+</dd>
+</dl>
+<h3>Instance variables</h3>
+<dl>
+<dt id="serato_data.parser.Parser.version"><code class="name">prop <span class="ident">version</span> : str | None</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def version(self) -&gt; t.Optional[str]:
+    &#34;&#34;&#34;Return the version parsed from the file, if any&#34;&#34;&#34;
+
+    self.load()
+    return self._version</code></pre>
+</details>
+<div class="desc"><p>Return the version parsed from the file, if any</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.version_str"><code class="name">prop <span class="ident">version_str</span> : str | None</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def version_str(self) -&gt; t.Optional[str]:
+    &#34;&#34;&#34;Return the version string parsed from the file, if any&#34;&#34;&#34;
+
+    self.load()
+    return self._version_str</code></pre>
+</details>
+<div class="desc"><p>Return the version string parsed from the file, if any</p></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="serato_data.parser.Parser.load"><code class="name flex">
+<span>def <span class="ident">load</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def load(self):
+    &#34;&#34;&#34;\
+    Parse the file passed in the constructor.  Generally should not be
+    overridden, as it may be called many times.  In general, for tasks that
+    should be done once when the data is loaded, override `loaded()`
+    instead.
+
+    Files are not loaded on construction, but when a property or method is
+    accessed that requires data from the file.  While load may be called
+    many times, it will not reload the file once it has been loaded.
+    &#34;&#34;&#34;
+
+    if self.data is None:
+        self.data = []
+        logger.debug(&#34;Parsing file %s&#34;, self.filename)
+        for ctype, raw in self._read_file():
+            if ctype in self.SKIP_CTYPES:
+                logger.debug(&#34;In %s, found chunk type %s, ignoring&#34;, self.filename, repr(ctype))
+                continue
+            elif self.HAS_VERSION and ctype == b&#39;vrsn&#39;:
+                logger.debug(&#34;In %s, found version chunk, parsing&#34;, self.filename)
+                ver, verstr = self.parse_version(raw)
+                logger.debug(&#34;Reading %s file %s: %s v%s&#34;, self.__class__.__name__, self.filename, verstr, ver)
+                self._version = ver
+                self._version_str = verstr
+            elif ctype == self.MAIN_CTYPE:
+                logger.debug(&#34;In %s, found %s chunk, parsing one adat chunk&#34;, self.filename, repr(ctype))
+                data = self._read_chunks_nested_one(b&#39;adat&#39;, raw)
+                parsed_fields = self._parse_fields(data)
+                a, ka = self.make_dataclass_args(**parsed_fields)
+                self.data.append(self.DATACLASS(*a, **ka))
+            else:
+                logger.error(&#34;In %s, failed to parse chunk %s (main is %s): %s&#34;, self.filename, repr(ctype), repr(self.MAIN_CTYPE), repr(raw))
+        self.loaded()</code></pre>
+</details>
+<div class="desc"><p>Parse the file passed in the constructor.
+Generally should not be
+overridden, as it may be called many times.
+In general, for tasks that
+should be done once when the data is loaded, override <code>loaded()</code>
+instead.</p>
+<p>Files are not loaded on construction, but when a property or method is
+accessed that requires data from the file.
+While load may be called
+many times, it will not reload the file once it has been loaded.</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.loaded"><code class="name flex">
+<span>def <span class="ident">loaded</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def loaded(self):
+    &#34;&#34;&#34;\
+    Actions to perform after load.  This can be overridden to implement
+    functionality like sorting the parsed data.
+    &#34;&#34;&#34;
+
+    pass</code></pre>
+</details>
+<div class="desc"><p>Actions to perform after load.
+This can be overridden to implement
+functionality like sorting the parsed data.</p></div>
+</dd>
+<dt id="serato_data.parser.Parser.make_dataclass_args"><code class="name flex">
+<span>def <span class="ident">make_dataclass_args</span></span>(<span>self, *args, **kwargs) ‑> Tuple[Collection, Dict]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_dataclass_args(self, *args, **kwargs) -&gt; t.Tuple[t.Collection, t.Dict]:
+    &#34;&#34;&#34;\
+    Generate the args and kwargs for the dataclass.  By default, args will
+    be empty and kwargs will be the fields parsed from a chunk.  Subclasses
+    may override this in order to pass different args.
+    &#34;&#34;&#34;
+
+    return args, kwargs</code></pre>
+</details>
+<div class="desc"><p>Generate the args and kwargs for the dataclass.
+By default, args will
+be empty and kwargs will be the fields parsed from a chunk.
+Subclasses
+may override this in order to pass different args.</p></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="serato_data" href="index.html">serato_data</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="serato_data.parser.Parser" href="#serato_data.parser.Parser">Parser</a></code></h4>
+<ul class="two-column">
+<li><code><a title="serato_data.parser.Parser.CHUNK_HDR" href="#serato_data.parser.Parser.CHUNK_HDR">CHUNK_HDR</a></code></li>
+<li><code><a title="serato_data.parser.Parser.DATACLASS" href="#serato_data.parser.Parser.DATACLASS">DATACLASS</a></code></li>
+<li><code><a title="serato_data.parser.Parser.FIELDS" href="#serato_data.parser.Parser.FIELDS">FIELDS</a></code></li>
+<li><code><a title="serato_data.parser.Parser.HAS_VERSION" href="#serato_data.parser.Parser.HAS_VERSION">HAS_VERSION</a></code></li>
+<li><code><a title="serato_data.parser.Parser.MAIN_CTYPE" href="#serato_data.parser.Parser.MAIN_CTYPE">MAIN_CTYPE</a></code></li>
+<li><code><a title="serato_data.parser.Parser.SKIP_CTYPES" href="#serato_data.parser.Parser.SKIP_CTYPES">SKIP_CTYPES</a></code></li>
+<li><code><a title="serato_data.parser.Parser.load" href="#serato_data.parser.Parser.load">load</a></code></li>
+<li><code><a title="serato_data.parser.Parser.loaded" href="#serato_data.parser.Parser.loaded">loaded</a></code></li>
+<li><code><a title="serato_data.parser.Parser.make_dataclass_args" href="#serato_data.parser.Parser.make_dataclass_args">make_dataclass_args</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_arrow" href="#serato_data.parser.Parser.parse_field_arrow">parse_field_arrow</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_bool" href="#serato_data.parser.Parser.parse_field_bool">parse_field_bool</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_byte" href="#serato_data.parser.Parser.parse_field_byte">parse_field_byte</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_int" href="#serato_data.parser.Parser.parse_field_int">parse_field_int</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_field_str" href="#serato_data.parser.Parser.parse_field_str">parse_field_str</a></code></li>
+<li><code><a title="serato_data.parser.Parser.parse_version" href="#serato_data.parser.Parser.parse_version">parse_version</a></code></li>
+<li><code><a title="serato_data.parser.Parser.version" href="#serato_data.parser.Parser.version">version</a></code></li>
+<li><code><a title="serato_data.parser.Parser.version_str" href="#serato_data.parser.Parser.version_str">version_str</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+serato-data = {extras = ["cli"], file = ".", editable = true}
+
+[dev-packages]
+build = "*"
+pdoc3 = "*"
+twine = "*"
+
+[requires]
+python_version = "3.13"

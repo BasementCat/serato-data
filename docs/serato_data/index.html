@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>serato_data API documentation</title>
+<meta name="description" content="Parse data from Serato DJ.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Package <code>serato_data</code></h1>
+</header>
+<section id="section-intro">
+<p>Parse data from Serato DJ.</p>
+</section>
+<section>
+<h2 class="section-title" id="header-submodules">Sub-modules</h2>
+<dl>
+<dt><code class="name"><a title="serato_data.exc" href="exc.html">serato_data.exc</a></code></dt>
+<dd>
+<div class="desc"><p>Exceptions raised by various parsing methods.</p></div>
+</dd>
+<dt><code class="name"><a title="serato_data.history" href="history.html">serato_data.history</a></code></dt>
+<dd>
+<div class="desc"><p>Parser for Serato history and session files.</p></div>
+</dd>
+<dt><code class="name"><a title="serato_data.parser" href="parser.html">serato_data.parser</a></code></dt>
+<dd>
+<div class="desc"><p>Generic parser for Serato data files.</p></div>
+</dd>
+<dt><code class="name"><a title="serato_data.serato" href="serato.html">serato_data.serato</a></code></dt>
+<dd>
+<div class="desc"><p>Main Serato interface.</p></div>
+</dd>
+</dl>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="serato_data.Serato"><code class="flex name class">
+<span>class <span class="ident">Serato</span></span>
+<span>(</span><span>path: str | None = None)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Serato:
+    &#34;&#34;&#34;\
+    Represents a Serato installation
+    &#34;&#34;&#34;
+
+    def __init__(self, path: t.Optional[str]=None):
+        &#34;&#34;&#34;\
+        Create a new Serato instance.  By default, attempts to find a valid
+        Serato/ScratchLIVE installation (see `get_candidate_dirs()`).
+        Alternatively you can specify the path to the `_Serato_` folder
+        explicitly, in which case only that path is checked for validity.
+
+        In either case, raises `SeratoNotFoundError` if the path could not be
+        found or is not valid, and `SeratoFoundError` if multiple paths were
+        found.
+        &#34;&#34;&#34;
+
+        paths = list(self.get_candidate_dirs(path=path))
+        if len(paths) == 0:
+            raise SeratoNotFoundError(&#34;No Serato installation could be found&#34;, path)
+        if len(paths) &gt; 1:
+            raise SeratoFoundError(&#34;Multiple Serato installations were found&#34;, [p[&#39;serato&#39;] for p in paths])
+
+        self.paths = paths[0]
+
+    @classmethod
+    def get_candidate_dirs(cls, path: t.Optional[str]=None) -&gt; t.Generator[t.Dict[str, t.Optional[str]]]:
+        &#34;&#34;&#34;\
+        Produce a list of candidate directories for a Serato installation.  The
+        directories produced are only those that exist.
+
+        An optional path may be provided, in which case only that path is used,
+        if it exists.
+
+        The yielded objects are dicts containing the following keys:
+
+         * &#39;serato&#39; - Path to the Serato data itself
+         * &#39;history&#39; - Path to the history directory
+         * &#39;history_file&#39; - Path to the main history database
+         * &#39;sessions&#39; - Path to the session files
+
+        Each key will be None if the corresponding path does not exist
+        &#34;&#34;&#34;
+
+        candidates = []
+        if path is not None:
+            candidates = [path]
+        else:
+            for music_dir in [[&#39;Music&#39;], [&#39;My Documents&#39;, &#39;My Music&#39;]]:
+                for software_dir in [&#39;_Serato_&#39;, &#39;ScratchLIVE&#39;]:
+                    full_dir = [&#39;~&#39;] + music_dir + [software_dir]
+                    candidates.append(os.path.join(*full_dir))
+
+        candidates = [os.path.abspath(os.path.normpath(os.path.expanduser(c))) for c in candidates]
+        for c in candidates:
+            if os.path.exists(c) and os.path.isdir(c):
+                hist_dir = os.path.join(c, &#39;History&#39;)
+                if not (os.path.exists(hist_dir) and os.path.isdir(hist_dir)):
+                    hist_dir = None
+
+                hist_file = sess_dir = None
+                if hist_dir:
+                    hist_file = os.path.join(hist_dir, &#39;history.database&#39;)
+                    if not (os.path.exists(hist_file) and os.path.isfile(hist_file)):
+                        hist_file = None
+
+                    sess_dir = os.path.join(hist_dir, &#39;Sessions&#39;)
+                    if not (os.path.exists(sess_dir) and os.path.isdir(sess_dir)):
+                        sess_dir = None
+                out = {
+                    &#39;serato&#39;: c,
+                    &#39;history&#39;: hist_dir,
+                    &#39;history_file&#39;: hist_file,
+                    &#39;sessions&#39;: sess_dir,
+                }
+                yield out
+
+    @property
+    def history(self) -&gt; HistoryFile:
+        &#34;&#34;&#34;\
+        Return a `HistoryFile` object representing the full Serato history,
+        which exposes full session data (see that class for more details).
+        &#34;&#34;&#34;
+
+        return HistoryFile(self.paths[&#39;history_file&#39;])</code></pre>
+</details>
+<div class="desc"><p>Represents a Serato installation</p>
+<p>Create a new Serato instance.
+By default, attempts to find a valid
+Serato/ScratchLIVE installation (see <code>get_candidate_dirs()</code>).
+Alternatively you can specify the path to the <code>_Serato_</code> folder
+explicitly, in which case only that path is checked for validity.</p>
+<p>In either case, raises <code><a title="serato_data.SeratoNotFoundError" href="#serato_data.SeratoNotFoundError">SeratoNotFoundError</a></code> if the path could not be
+found or is not valid, and <code><a title="serato_data.SeratoFoundError" href="#serato_data.SeratoFoundError">SeratoFoundError</a></code> if multiple paths were
+found.</p></div>
+<h3>Static methods</h3>
+<dl>
+<dt id="serato_data.Serato.get_candidate_dirs"><code class="name flex">
+<span>def <span class="ident">get_candidate_dirs</span></span>(<span>path: str | None = None) ‑> Generator[Dict[str, str | None], None, None]</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Produce a list of candidate directories for a Serato installation.
+The
+directories produced are only those that exist.</p>
+<p>An optional path may be provided, in which case only that path is used,
+if it exists.</p>
+<p>The yielded objects are dicts containing the following keys:</p>
+<ul>
+<li>'serato' - Path to the Serato data itself</li>
+<li>'history' - Path to the history directory</li>
+<li>'history_file' - Path to the main history database</li>
+<li>'sessions' - Path to the session files</li>
+</ul>
+<p>Each key will be None if the corresponding path does not exist</p></div>
+</dd>
+</dl>
+<h3>Instance variables</h3>
+<dl>
+<dt id="serato_data.Serato.history"><code class="name">prop <span class="ident">history</span> : <a title="serato_data.history.HistoryFile" href="history.html#serato_data.history.HistoryFile">HistoryFile</a></code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def history(self) -&gt; HistoryFile:
+    &#34;&#34;&#34;\
+    Return a `HistoryFile` object representing the full Serato history,
+    which exposes full session data (see that class for more details).
+    &#34;&#34;&#34;
+
+    return HistoryFile(self.paths[&#39;history_file&#39;])</code></pre>
+</details>
+<div class="desc"><p>Return a <code>HistoryFile</code> object representing the full Serato history,
+which exposes full session data (see that class for more details).</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="serato_data.SeratoError"><code class="flex name class">
+<span>class <span class="ident">SeratoError</span></span>
+<span>(</span><span>*args, **kwargs)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class SeratoError(Exception):
+    &#34;&#34;&#34;General errors regarding Serato data&#34;&#34;&#34;
+    pass</code></pre>
+</details>
+<div class="desc"><p>General errors regarding Serato data</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>builtins.Exception</li>
+<li>builtins.BaseException</li>
+</ul>
+<h3>Subclasses</h3>
+<ul class="hlist">
+<li><a title="serato_data.exc.SeratoNotFoundError" href="exc.html#serato_data.exc.SeratoNotFoundError">SeratoNotFoundError</a></li>
+</ul>
+</dd>
+<dt id="serato_data.SeratoFoundError"><code class="flex name class">
+<span>class <span class="ident">SeratoFoundError</span></span>
+<span>(</span><span>*args, **kwargs)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class SeratoFoundError(SeratoNotFoundError):
+    &#34;&#34;&#34;More than one Serato installation was found&#34;&#34;&#34;
+    pass</code></pre>
+</details>
+<div class="desc"><p>More than one Serato installation was found</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="serato_data.exc.SeratoNotFoundError" href="exc.html#serato_data.exc.SeratoNotFoundError">SeratoNotFoundError</a></li>
+<li><a title="serato_data.exc.SeratoError" href="exc.html#serato_data.exc.SeratoError">SeratoError</a></li>
+<li>builtins.Exception</li>
+<li>builtins.BaseException</li>
+</ul>
+</dd>
+<dt id="serato_data.SeratoNotFoundError"><code class="flex name class">
+<span>class <span class="ident">SeratoNotFoundError</span></span>
+<span>(</span><span>*args, **kwargs)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class SeratoNotFoundError(SeratoError):
+    &#34;&#34;&#34;Serato installation was not found&#34;&#34;&#34;
+    pass</code></pre>
+</details>
+<div class="desc"><p>Serato installation was not found</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="serato_data.exc.SeratoError" href="exc.html#serato_data.exc.SeratoError">SeratoError</a></li>
+<li>builtins.Exception</li>
+<li>builtins.BaseException</li>
+</ul>
+<h3>Subclasses</h3>
+<ul class="hlist">
+<li><a title="serato_data.exc.SeratoFoundError" href="exc.html#serato_data.exc.SeratoFoundError">SeratoFoundError</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3><a href="#header-submodules">Sub-modules</a></h3>
+<ul>
+<li><code><a title="serato_data.exc" href="exc.html">serato_data.exc</a></code></li>
+<li><code><a title="serato_data.history" href="history.html">serato_data.history</a></code></li>
+<li><code><a title="serato_data.parser" href="parser.html">serato_data.parser</a></code></li>
+<li><code><a title="serato_data.serato" href="serato.html">serato_data.serato</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="serato_data.Serato" href="#serato_data.Serato">Serato</a></code></h4>
+<ul class="">
+<li><code><a title="serato_data.Serato.get_candidate_dirs" href="#serato_data.Serato.get_candidate_dirs">get_candidate_dirs</a></code></li>
+<li><code><a title="serato_data.Serato.history" href="#serato_data.Serato.history">history</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="serato_data.SeratoError" href="#serato_data.SeratoError">SeratoError</a></code></h4>
+</li>
+<li>
+<h4><code><a title="serato_data.SeratoFoundError" href="#serato_data.SeratoFoundError">SeratoFoundError</a></code></h4>
+</li>
+<li>
+<h4><code><a title="serato_data.SeratoNotFoundError" href="#serato_data.SeratoNotFoundError">SeratoNotFoundError</a></code></h4>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>
